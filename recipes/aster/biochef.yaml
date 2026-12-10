@@ -4,7 +4,7 @@ id: app.biochef.aster
 name: ASTER
 description: Accurate Species Tree EstimatoR. Quartet-based species tree inference from gene trees (ASTRAL, ASTRAL-Pro, wASTRAL) or directly from multi-locus sequence alignments (CASTER).
 
-version: 1.23.0-bc.2
+version: 1.23.0-bc.3
 homepage: https://github.com/chaoszhang/ASTER
 license:
   spdx: AGPL-3.0-or-later
@@ -22,12 +22,18 @@ status: experimental
 
 build:
   wasm:
-    strategy: biowasm
-    biowasm:
-      package: ASTER
+    strategy: emscripten
+    emscripten:
+      emscriptenVersion: 4.0.18
+      outputDir: out
+      buildScript: build-wasm.sh
+  native:
+    outputDir: out
+    buildScript: build-native.sh
+    buildTools: [gcc]
 
 runtime:
-  modes: [wasm]
+  modes: [wasm, native]
 
 operations:
   - id: aster.astral
@@ -41,9 +47,9 @@ operations:
       outputs:
         - { name: out, types: [NEWICK], mode: file, flag: -o }
     parameters:
-      - { name: seed, type: integer, flag: -s }
+      - { name: seed, type: integer, flag: --seed }
       - { name: rounds, type: integer, flag: -r }
-      - { name: subsample, type: integer, flag: -u }
+      - { name: subsample, type: integer, flag: -s }
       - { name: threads, type: integer, flag: -t, default: 1 }
 
   - id: aster.astral.pro
@@ -58,7 +64,7 @@ operations:
       outputs:
         - { name: out, types: [NEWICK], mode: file, flag: -o }
     parameters:
-      - { name: seed, type: integer, flag: -s }
+      - { name: seed, type: integer, flag: --seed }
       - { name: rounds, type: integer, flag: -r }
       - { name: threads, type: integer, flag: -t, default: 1 }
 
@@ -73,9 +79,9 @@ operations:
       outputs:
         - { name: out, types: [NEWICK], mode: file, flag: -o }
     parameters:
-      - { name: seed, type: integer, flag: -s }
+      - { name: seed, type: integer, flag: --seed }
       - { name: rounds, type: integer, flag: -r }
-      - { name: weight_mode, type: string, flag: -w }
+      - { name: weight_mode, type: integer, flag: --mode }
       - { name: threads, type: integer, flag: -t, default: 1 }
 
   - id: aster.caster.site
@@ -89,6 +95,6 @@ operations:
       outputs:
         - { name: out, types: [NEWICK], mode: file, flag: -o }
     parameters:
-      - { name: seed, type: integer, flag: -s }
+      - { name: seed, type: integer, flag: --seed }
       - { name: rounds, type: integer, flag: -r }
       - { name: threads, type: integer, flag: -t, default: 1 }
