@@ -4,7 +4,7 @@ id: app.biochef.bcftools
 name: BCFtools
 description: Utilities for variant calling and manipulating VCF/BCF files.
 
-version: 1.24-bc.1
+version: 1.24-bc.2
 homepage: https://github.com/samtools/bcftools
 license:
   spdx: MIT
